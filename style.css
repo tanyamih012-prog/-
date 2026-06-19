@@ -1,0 +1,317 @@
+/* ===== Общие стили ===== */
+body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    line-height: 1.5;
+    color: #1a2a3a;
+    background-color: #f5f9ff;
+    margin: 0;
+    padding: 20px;
+}
+
+/* ===== Контейнер ===== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* ===== Шапка и навигация ===== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #2b7a62;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #1a2a3a;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* ===== Стиль для активного пункта меню ===== */
+nav a.active {
+    border-bottom: 2px solid #2b7a62;
+    color: #2b7a62;
+}
+
+nav a:hover {
+    color: #2b7a62;
+}
+
+h1 {
+    color: #1e4a6e;
+    font-size: 2rem;
+    margin: 0;
+}
+
+h2 {
+    color: #2b7a62;
+    border-left: 5px solid #2b7a62;
+    padding-left: 15px;
+    margin-top: 30px;
+}
+
+/* ===== Сетка карточек (Flexbox) ===== */
+.cards-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* ===== Сама карточка ===== */
+.card {
+    flex: 1 1 250px;
+    background: #f0f8ff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 1px solid #e0ecf5;
+}
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+.card h3 {
+    color: #1e4a6e;
+    margin-top: 0;
+}
+.card p {
+    margin-bottom: 0;
+}
+
+/* ============================================
+   СТИЛИ ДЛЯ СЕКЦИИ ТЕСТА
+   ============================================ */
+.test-section {
+    margin-top: 40px;
+    padding: 25px;
+    background: #f0f8ff;
+    border-radius: 16px;
+    border: 2px solid #2b7a62;
+}
+
+.test-section h2 {
+    border-left: 5px solid #2b7a62;
+    padding-left: 15px;
+    margin-top: 0;
+}
+
+.test-section .question {
+    background: white;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.test-section .question p {
+    font-weight: 600;
+    margin: 0 0 8px 0;
+}
+
+.test-section .question label {
+    display: block;
+    padding: 4px 0;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.test-section .question input[type="radio"],
+.test-section .question input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+/* ============================================
+   СТИЛИ ДЛЯ ФОРМЫ
+   ============================================ */
+
+/* Отступы между группами полей */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Стили для подписей (label) */
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #1e4a6e;
+}
+
+/* Стили для полей ввода и текстовых областей */
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccdce8;
+    border-radius: 12px;
+    font-family: inherit;
+}
+
+/* Группы радио-кнопок и чекбоксов (горизонтальное расположение) */
+.radio-group,
+.checkbox-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Стили для подписей внутри радио-групп и чекбокс-групп */
+.radio-group label,
+.checkbox-group label {
+    font-weight: normal;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ===== Кнопка отправки ===== */
+button {
+    background-color: #2b7a62;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1e5a48;
+}
+
+/* ============================================
+   СТИЛИ ДЛЯ ПОДВАЛА
+   ============================================ */
+footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #dce5ef;
+    text-align: center;
+    color: #4a5a6a;
+    font-size: 0.9rem;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ===== Изображения ===== */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+figure img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+figcaption {
+    margin-top: 8px;
+    font-style: italic;
+    color: #2b4a5e;
+}
+
+/* ============================================
+   АДАПТИВНОСТЬ (МЕДИАЗАПРОСЫ)
+   ============================================ */
+
+/* === Планшеты и маленькие экраны (до 768px) === */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+    }
+
+    /* Адаптация карточек для планшетов */
+    .cards-grid {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .card {
+        flex: 1 1 auto;
+    }
+
+    /* Адаптация радио и чекбокс групп для планшетов */
+    .radio-group,
+    .checkbox-group {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    /* Адаптация секции теста для планшетов */
+    .test-section {
+        padding: 18px;
+    }
+}
+
+/* === Телефоны (до 480px) === */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    button {
+        width: 100%;
+        padding: 14px;
+    }
+
+    /* Адаптация секции теста для телефонов */
+    .test-section {
+        padding: 12px;
+    }
+
+    .test-section .question {
+        padding: 12px 14px;
+    }
+}

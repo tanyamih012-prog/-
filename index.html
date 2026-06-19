@@ -1,0 +1,472 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Множество. Элемент множества</title>
+    <style>
+        /* ===== Общие стили ===== */
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            line-height: 1.5;
+            color: #1a2a3a;
+            background-color: #f5f9ff;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* ===== Контейнер ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        /* ===== Шапка и навигация ===== */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #d4617a;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #1a2a3a;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a.active {
+            border-bottom: 2px solid #d4617a;
+            color: #d4617a;
+        }
+
+        nav a:hover {
+            color: #d4617a;
+        }
+
+        h1 {
+            color: #8b3a5a;
+            font-size: 2rem;
+            margin: 0;
+        }
+
+        h2 {
+            color: #d4617a;
+            border-left: 5px solid #d4617a;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .card {
+            flex: 1 1 250px;
+            background: #f0f8ff;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #e0ecf5;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+        }
+        .card h3 {
+            color: #8b3a5a;
+            margin-top: 0;
+        }
+        .card p {
+            margin-bottom: 0;
+        }
+
+        .test-section {
+            margin-top: 40px;
+            padding: 25px;
+            background: #fff5f7;
+            border-radius: 16px;
+            border: 2px solid #d4617a;
+        }
+
+        .test-section h2 {
+            border-left: 5px solid #d4617a;
+            padding-left: 15px;
+            margin-top: 0;
+        }
+
+        .test-section .question {
+            background: white;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .test-section .question p {
+            font-weight: 600;
+            margin: 0 0 8px 0;
+        }
+
+        .test-section .question label {
+            display: block;
+            padding: 4px 0;
+            font-weight: 400;
+            cursor: pointer;
+        }
+
+        .test-section .question input[type="radio"],
+        .test-section .question input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #8b3a5a;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #f0c4d0;
+            border-radius: 12px;
+            font-family: inherit;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            border-color: #d4617a;
+            outline: none;
+        }
+
+        .radio-group,
+        .checkbox-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .radio-group label,
+        .checkbox-group label {
+            font-weight: normal;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #1a2a3a;
+        }
+
+        button {
+            background-color: #d4617a;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #b84a62;
+        }
+
+        footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #f0c4d0;
+            text-align: center;
+            color: #8b3a5a;
+            font-size: 0.9rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        figure {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        figure svg {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #f0c4d0;
+            border-radius: 8px;
+            background: white;
+        }
+
+        figcaption {
+            margin-top: 8px;
+            font-style: italic;
+            color: #8b3a5a;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+            .cards-grid {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .card {
+                flex: 1 1 auto;
+            }
+            .radio-group,
+            .checkbox-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .test-section {
+                padding: 18px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            h2 {
+                font-size: 1.3rem;
+            }
+            p {
+                font-size: 14px;
+            }
+            button {
+                width: 100%;
+                padding: 14px;
+            }
+            .test-section {
+                padding: 12px;
+            }
+            .test-section .question {
+                padding: 12px 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Множество. Элемент множества</h1>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Главная</a></li>
+                    <li><a href="#">Теория</a></li>
+                    <li><a href="#">Задания</a></li>
+                    <li><a href="#">Тест</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Секция 1: Введение -->
+            <section>
+                <h2>Введение в тему</h2>
+                <p>В жизни часто приходится встречаться с различными совокупностями объектов, объединённых в одно целое по некоторому признаку. Для обозначения этих совокупностей используются различные слова. Например, говорят: стадо коров, букет цветов, команда футболистов и т. д.</p>
+                <p>В математике в целях единообразия для обозначения совокупностей употребляется единый термин — множество.</p>
+            </section>
+
+            <!-- Секция 2: Ключевые понятия -->
+            <section>
+                <h2>Ключевые понятия</h2>
+                <ul>
+                    <li><strong>Множество</strong> — совокупность объектов, объединённых в одно целое по какому-либо признаку.</li>
+                    <li><strong>Элемент множества</strong> — это объекты или предметы, составляющие множество.</li>
+                    <li><strong>Пустое множество</strong> — это множество, которое не содержит ни одного элемента.</li>
+                </ul>
+            </section>
+
+            <!-- Секция 3: Иллюстрация (по центру) - ЦВЕТА НЕ ИЗМЕНЕНЫ! -->
+            <section>
+                <h2>Иллюстрация</h2>
+                <figure>
+                    <svg width="400" height="300" viewBox="0 0 400 300">
+                        <!-- Круг A (синий) - НЕ ИЗМЕНЕН -->
+                        <circle cx="150" cy="150" r="80" fill="#4A90D9" fill-opacity="0.4" stroke="#1E4A6E" stroke-width="3" />
+                        <text x="150" y="145" text-anchor="middle" font-size="24" font-weight="bold" fill="#1E4A6E">A</text>
+
+                        <!-- Круг B (оранжевый) - НЕ ИЗМЕНЕН -->
+                        <circle cx="250" cy="150" r="80" fill="#E67E22" fill-opacity="0.4" stroke="#A04000" stroke-width="3" />
+                        <text x="250" y="145" text-anchor="middle" font-size="24" font-weight="bold" fill="#A04000">B</text>
+
+                        <!-- Пересечение (тёмно-синий) - НЕ ИЗМЕНЕН -->
+                        <text x="200" y="210" text-anchor="middle" font-size="20" font-weight="bold" fill="#2C3E50">A ∩ B</text>
+
+                        <!-- Подписи (тёмно-синий) - НЕ ИЗМЕНЕНЫ -->
+                        <text x="100" y="270" text-anchor="middle" font-size="16" fill="#2C3E50">Множество A</text>
+                        <text x="300" y="270" text-anchor="middle" font-size="16" fill="#2C3E50">Множество B</text>
+                    </svg>
+                    <figcaption>Рисунок 1. Пересечение множеств A и B (диаграмма Эйлера–Венна)</figcaption>
+                </figure>
+            </section>
+
+            <!-- Секция с карточками методов обучения -->
+            <section class="cards-grid">
+                <h2 style="width:100%; border-left: none; padding-left:0; text-align:center;">Основные методы обучения</h2>
+
+                <div class="card">
+                    <h3>Метод проблемного обучения</h3>
+                    <p>Решение задачи на определение количества элементов в объединении множеств через мини-кейсы. Ученики сами открывают правило, что развивает мышление и интерес.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Метод наглядности</h3>
+                    <p>Использование диаграмм Эйлера–Венна для визуализации операций над множествами (объединение, пересечение, разность). Помогает понять отношения между множествами.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Практический метод</h3>
+                    <p>Работа с реальными предметами: группировка книг, игрушек или картинок по общим признакам. Формирует понимание, что такое множество и его элементы.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Игровой метод</h3>
+                    <p>Дидактические игры: «Найди лишнее», «Разложи по группам», «Магазин». В игровой форме закрепляются понятия принадлежности к множеству.</p>
+                </div>
+
+                <div class="card">
+                    <h3>Метод моделирования и тренажёров</h3>
+                    <p>Использование цифровых тренажёров и тестов (например, LearningApps.org) для отработки навыков работы с множествами — определение элементов, выполнение операций.</p>
+                </div>
+
+            </section>
+
+            <!-- ===== СЕКЦИЯ: ТЕСТ ПО ТЕМЕ "МНОЖЕСТВА" (7 КЛАСС) ===== -->
+            <section class="test-section">
+                <h2>Проверь себя: Множества (7 класс)</h2>
+
+                <!-- Вопрос 1 -->
+                <div class="question">
+                    <p>1. Что такое множество?</p>
+                    <label><input type="radio" name="q1" value="a"> Совокупность объектов, объединённых по общему признаку</label>
+                    <label><input type="radio" name="q1" value="b"> Любая группа чисел</label>
+                    <label><input type="radio" name="q1" value="c"> Один любой объект</label>
+                </div>
+
+                <!-- Вопрос 2 -->
+                <div class="question">
+                    <p>2. Каким символом обозначается принадлежность элемента множеству?</p>
+                    <label><input type="radio" name="q2" value="a"> ⊂</label>
+                    <label><input type="radio" name="q2" value="b"> ∈</label>
+                    <label><input type="radio" name="q2" value="c"> ∪</label>
+                </div>
+
+                <!-- Вопрос 3 -->
+                <div class="question">
+                    <p>3. Какое множество называется пустым?</p>
+                    <label><input type="radio" name="q3" value="a"> Множество, содержащее один элемент</label>
+                    <label><input type="radio" name="q3" value="b"> Множество, не содержащее ни одного элемента</label>
+                    <label><input type="radio" name="q3" value="c"> Множество, содержащее бесконечное число элементов</label>
+                </div>
+
+                <!-- Вопрос 4 -->
+                <div class="question">
+                    <p>4. Какие операции над множествами существуют? (можно выбрать несколько)</p>
+                    <label><input type="checkbox" name="q4" value="union"> Объединение</label>
+                    <label><input type="checkbox" name="q4" value="intersection"> Пересечение</label>
+                    <label><input type="checkbox" name="q4" value="difference"> Разность</label>
+                    <label><input type="checkbox" name="q4" value="division"> Деление</label>
+                </div>
+
+                <!-- Вопрос 5 -->
+                <div class="question">
+                    <p>5. Как обозначается пересечение множеств A и B?</p>
+                    <label><input type="radio" name="q5" value="a"> A ∪ B</label>
+                    <label><input type="radio" name="q5" value="b"> A ∩ B</label>
+                    <label><input type="radio" name="q5" value="c"> A \ B</label>
+                </div>
+
+                <!-- ===== ФОРМА ДЛЯ ОБРАТНОЙ СВЯЗИ ===== -->
+                <form>
+                    <h3 style="color: #8b3a5a; margin-top: 0;">Обратная связь</h3>
+
+                    <div class="form-group">
+                        <label for="name">Ваше имя:</label>
+                        <input type="text" id="name" name="student_name" placeholder="Например: Анна" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Какие методы обучения вам интересны? (можно выбрать несколько)</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="methods" value="problem"> Метод проблемного обучения</label>
+                            <label><input type="checkbox" name="methods" value="visual"> Метод наглядности</label>
+                            <label><input type="checkbox" name="methods" value="practical"> Практический метод</label>
+                            <label><input type="checkbox" name="methods" value="game"> Игровой метод</label>
+                            <label><input type="checkbox" name="methods" value="modeling"> Метод моделирования и тренажёров</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback">Ваш отзыв или вопрос по теме:</label>
+                        <textarea id="feedback" name="feedback" rows="4" placeholder="Напишите, что было понятно, а что вызвало трудности..."></textarea>
+                    </div>
+
+                    <button type="submit">Отправить ответы</button>
+                </form>
+            </section>
+
+        </main>
+
+        <footer>
+            <div class="footer-content">
+                <p>© 2026 Глава 1. Выражение и множество его значений. Все права защищены.</p>
+            </div>
+        </footer>
+
+    </div>
+
+</body>
+</html>
